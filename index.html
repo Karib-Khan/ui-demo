@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UI Demos Showcase</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #f8fafc;
+      padding: 48px 20px;
+      line-height: 1.5;
+    }
+    .container { max-width: 960px; margin: 0 auto; }
+    header { margin-bottom: 40px; }
+    header h1 { font-size: 2rem; font-weight: 700; margin-bottom: 8px; }
+    header p { color: #94a3b8; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 20px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: #38bdf8;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.1);
+      padding: 2px 8px;
+      border-radius: 99px;
+      margin-bottom: 12px;
+    }
+    .card h2 { font-size: 1.15rem; margin-bottom: 6px; }
+    .card p { font-size: 0.9rem; color: #94a3b8; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>UI Demos</h1>
+      <p>A collection of live frontend experiments and interface concepts.</p>
+    </header>
+
+    <div class="grid" id="demo-grid"></div>
+  </div>
+
+  <script>
+    // Add new demos here
+    const demos = [
+      {
+        title: "Demo 1",
+        folder: "./demo-1/",
+        tag: "Landing Page",
+        desc: "Initial UI demo hosted in the demo-1 folder."
+      },
+      {
+        title: "Demo 2",
+        folder: "./demo-2/",
+        tag: "Dashboard",
+        desc: "Replace this with your next project folder."
+      }
+    ];
+
+    const grid = document.getElementById("demo-grid");
+    grid.innerHTML = demos.map(d => `
+      <a class="card" href="${d.folder}" target="_blank" rel="noopener">
+        <span class="tag">${d.tag}</span>
+        <h2>${d.title}</h2>
+        <p>${d.desc}</p>
+      </a>
+    `).join("");
+  </script>
+</body>
+</html>
